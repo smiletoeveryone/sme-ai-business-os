@@ -1,0 +1,21 @@
+[project]
+name = "sme-ai-business-os"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115,<1","uvicorn>=0.30,<1","sqlalchemy>=2.0,<3","psycopg[binary]>=3.2,<4","alembic>=1.14,<2","httpx>=0.27,<1","pydantic-settings>=2.7,<3"]
+[dependency-groups]
+dev = ["pytest>=8,<10","hypothesis>=6,<7","import-linter>=2,<3"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+[tool.importlinter]
+root_package = "sme"
+[[tool.importlinter.contracts]]
+name = "Business contexts are independent"
+type = "independence"
+modules = ["sme.domains.inventory","sme.domains.finance","sme.domains.sales","sme.domains.hr","sme.domains.projects","sme.domains.support"]
+[[tool.importlinter.contracts]]
+name = "Business contexts cannot call adapters or reporting"
+type = "forbidden"
+source_modules = ["sme.domains.inventory","sme.domains.finance","sme.domains.sales","sme.domains.hr","sme.domains.projects","sme.domains.support"]
+forbidden_modules = ["sme.api","sme.agent","sme.line","sme.domains.reporting"]
